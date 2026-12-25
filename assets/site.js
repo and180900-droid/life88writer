@@ -1,14 +1,13 @@
-/* 이시헌 강사 — shared interactions (no dependencies) */
+/* 이시헌 강사 — deep navy / electric blue theme interactions (no dependencies) */
 (function () {
   'use strict';
 
   var doc = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. header state + scroll progress + subtle parallax ---------- */
+  /* ---------- 1. header state + scroll progress ---------- */
   var header = document.querySelector('.site-header');
   var bar = document.querySelector('.progress-bar');
-  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
   var ticking = false;
 
   function onScrollFrame() {
@@ -19,18 +18,6 @@
       var h = doc.scrollHeight - window.innerHeight;
       var p = h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
       bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    }
-    if (!reduce && parallaxEls.length) {
-      var vh = window.innerHeight;
-      parallaxEls.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        var speed = parseFloat(el.getAttribute('data-parallax')) || 0.06;
-        var offset = (r.top + r.height / 2 - vh / 2) * speed * -1;
-        var max = parseFloat(el.getAttribute('data-parallax-max')) || 60;
-        offset = Math.max(-max, Math.min(max, offset));
-        el.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
-      });
     }
   }
   function requestScroll() {
@@ -88,7 +75,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
     reveals.forEach(function (el) { io.observe(el); });
 
     /* safety net: anything already in the first viewport, or still hidden
@@ -130,7 +117,7 @@
       el.textContent = prefix + formatNum(target, dec) + suffix;
       return;
     }
-    var dur = 1500;
+    var dur = 1400;
     var start = null;
     function tick(ts) {
       if (start === null) start = ts;
@@ -157,7 +144,17 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* ---------- 5. programs page: tabs + accordions + deep links ---------- */
+  /* ---------- 5. bento spotlight (pointer position -> css vars) ---------- */
+  var spots = Array.prototype.slice.call(document.querySelectorAll('.bcell'));
+  spots.forEach(function (cell) {
+    cell.addEventListener('pointermove', function (e) {
+      var r = cell.getBoundingClientRect();
+      cell.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px');
+      cell.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---------- 6. programs page: tabs + accordions + deep links ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.prog[data-cat]'));
   var progCount = document.getElementById('progCount');
@@ -192,7 +189,13 @@
       });
     });
 
-    var hashApplied = false;
+    function openProg(card) {
+      card.classList.add('open');
+      var pbtn = card.querySelector('.prog-head');
+      if (pbtn) pbtn.setAttribute('aria-expanded', 'true');
+      var plabel = card.querySelector('.pm-text');
+      if (plabel) plabel.textContent = '접기';
+    }
     function handleHash(first) {
       var h = (location.hash || '').replace('#', '');
       /* deep link from index program cards: programs.html#prog-3 */
@@ -200,16 +203,10 @@
         var card = document.getElementById(h);
         if (!card) return;
         applyFilter('all');
-        card.classList.add('open');
-        var pbtn = card.querySelector('.prog-head');
-        if (pbtn) pbtn.setAttribute('aria-expanded', 'true');
-        var plabel = card.querySelector('.pm-text');
-        if (plabel) plabel.textContent = '접기';
+        openProg(card);
         window.setTimeout(function () {
           card.scrollIntoView({ behavior: first ? 'auto' : (reduce ? 'auto' : 'smooth'), block: 'start' });
         }, first ? 80 : 0);
-        hashApplied = true;
-        void hashApplied;
         return;
       }
       if (!FILTER_KEYS[h]) return;
@@ -220,8 +217,6 @@
           sec.scrollIntoView({ behavior: first ? 'auto' : (reduce ? 'auto' : 'smooth'), block: 'start' });
         }, first ? 80 : 0);
       }
-      hashApplied = true;
-      void hashApplied;
     }
     handleHash(true);
     window.addEventListener('hashchange', function () { handleHash(false); });
@@ -248,7 +243,8 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
-  /* one-click email copy + toast */
+
+  /* ---------- 7. one-click email copy + toast ---------- */
   function showCopyToast(msg) {
     var old = document.getElementById('copyToastMsg');
     if (old) old.remove();
@@ -256,7 +252,7 @@
     el.id = 'copyToastMsg';
     el.setAttribute('role', 'status');
     el.textContent = msg;
-    el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;background:#121411;color:#d7ff69;border:1px solid rgba(215,255,105,.55);padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:opacity .25s ease';
+    el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;max-width:92vw;background:rgba(8,16,34,.96);color:#7DD3FC;border:1px solid rgba(56,189,248,.6);padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 12px 34px rgba(2,8,23,.6),0 0 24px rgba(59,130,246,.25);transition:opacity .25s ease;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)';
     document.body.appendChild(el);
     setTimeout(function () { el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 260); }, 2000);
   }
@@ -287,12 +283,12 @@
         var badge = el.querySelector('.copy-badge');
         if (badge) {
           badge.textContent = '복사됨 ✓';
-          badge.style.background = '#d7ff69';
-          badge.style.color = '#121411';
+          badge.style.background = 'linear-gradient(120deg,#3B82F6,#38BDF8)';
+          badge.style.color = '#041225';
           setTimeout(function () {
             badge.textContent = '복사';
-            badge.style.background = 'rgba(215,255,105,.12)';
-            badge.style.color = '#d7ff69';
+            badge.style.background = 'rgba(56,189,248,.12)';
+            badge.style.color = '#7DD3FC';
           }, 2000);
         }
         showCopyToast('이메일 주소가 복사되었어요: ' + email);
