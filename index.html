@@ -361,6 +361,7 @@ const photosCol=collection(db,"photos");
 const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSccQWTp3WLVsjJ_vwt4CnSQdgoBziCe5DMGchQR9jhBbzj1jg/viewform";
 const STATIC_PROFILE="images/profile_hero.jpg?v=20261225";
 const PHONE_DEFAULT="010-4679-5716";
+const KAKAO_DEFAULT="https://open.kakao.com/o/smrQqdch";
 const ADDRESS_DEFAULT="성남시 산성대로 202 한얼빌딩 7층 718";
 
 const DEFAULT={
@@ -368,7 +369,7 @@ logo:"이시헌 강사",tag:"AI EDUCATION · MOTIVATION",title:"AI를 배우고,
 desc:"생성형 AI 활용부터 실행과 동기부여까지. 변화하는 시대에 필요한 지식과 행동을 쉽고 현실적으로 전달합니다.",
 stat1:"100+",stat2:"1,000+",stat3:"98%",stat4:"AI",
 about:"AI를 어렵게 설명하기보다 실제 업무와 일상에서 바로 사용할 수 있도록 전달합니다. 그리고 아는 것에서 멈추지 않고 행동으로 이어지는 동기까지 함께 다룹니다.",
-email:"and18090@naver.com",kakao:"https://open.kakao.com/o/여기에_카카오톡_링크",
+email:"and18090@naver.com",kakao:KAKAO_DEFAULT,
 businessName:"에이아이 수호",businessRep:"이시헌",businessNumber:"472-25-01492",
 businessAddress:ADDRESS_DEFAULT,phone:PHONE_DEFAULT,formUrl:FORM_URL,
 history:[
@@ -410,6 +411,8 @@ function normalize(){
   data.businessAddress=fixStr(data.businessAddress);
   if(!data.businessAddress||data.businessAddress.indexOf("성남시")!==0)data.businessAddress=ADDRESS_DEFAULT;
   data.phone=fixStr(data.phone)||PHONE_DEFAULT;
+  data.kakao=fixStr(data.kakao);
+  if(!data.kakao||data.kakao.indexOf("open.kakao.com/o/")<0||data.kakao.indexOf("여기에")>=0)data.kakao=KAKAO_DEFAULT;
   data.formUrl=FORM_URL;
   ["history","books","programs","reviews"].forEach(k=>{if(Array.isArray(data[k]))data[k]=data[k].map(r=>Array.isArray(r)?r.map(fixStr):fixStr(r));});
 }
