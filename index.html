@@ -73,10 +73,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(18,20,17,.
 
 /* sections */
 section{padding:104px 0}
-.sectionHead{display:grid;grid-template-columns:.42fr 1fr;gap:48px;align-items:start;margin-bottom:48px}
-.kicker{font:700 11px 'DM Sans',Arial,sans-serif;letter-spacing:.18em;color:var(--gold-dark);text-transform:uppercase}
-.sectionHead h2{font-size:clamp(30px,4.1vw,54px);line-height:1.14;letter-spacing:-.05em;margin:0 0 16px;font-weight:800}
-.sectionHead p{color:var(--muted);font-size:clamp(14px,1.3vw,16.5px);margin:0;max-width:640px;line-height:1.8}
+.sectionHead{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:48px;text-align:left}
+.kicker{display:block;margin-bottom:16px;font:700 11px 'DM Sans',Arial,sans-serif;letter-spacing:.18em;color:var(--gold-dark);text-transform:uppercase}
+.sectionHead h2{font-size:clamp(30px,4.1vw,54px);line-height:1.14;letter-spacing:-.05em;margin:0 0 16px;font-weight:800;text-align:left}
+.sectionHead p{color:var(--muted);font-size:clamp(14px,1.3vw,16.5px);margin:0;max-width:700px;line-height:1.8;text-align:left}
 
 .credentialsGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .credentialBox{background:var(--white);border:1px solid var(--line);padding:34px 32px;min-width:0}
@@ -178,7 +178,7 @@ footer{background:#0e100d;color:#8d9086;padding:46px 0 34px;font-size:12.5px;bor
  .stat:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
  section{padding:72px 0}
  #contact{padding:0 0 72px}
- .sectionHead{grid-template-columns:1fr;gap:12px;margin-bottom:34px}
+ .sectionHead{margin-bottom:34px}
  .credentialsGrid{grid-template-columns:1fr}
  .aboutGrid{grid-template-columns:1fr;gap:30px}
  .programs{grid-template-columns:repeat(2,1fr)}
@@ -283,7 +283,7 @@ footer{background:#0e100d;color:#8d9086;padding:46px 0 34px;font-size:12.5px;bor
     <div class="contactLine"></div>
     <span class="lbl">KAKAO TALK</span>
     <p>카카오톡 1:1로 편하게 문의해주세요.</p>
-    <a id="kakaoContactButton" class="contactKakaoBtn" href="#" target="_blank" rel="noopener">카카오톡 문의하기</a>
+    <a id="kakaoContactButton" class="contactKakaoBtn" href="https://open.kakao.com/o/smrQqdch" target="_blank" rel="noopener">카카오톡 문의하기</a>
   </div>
 </div></div></section>
 
